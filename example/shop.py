@@ -1,5 +1,5 @@
 def shipping(total):
-    return total > 500
+    return total > 499
 
 def coupon(code):
     return code.upper()
