@@ -1,6 +1,6 @@
 import unittest, shop
 class Shop(unittest.TestCase):
-    def test_shipping_0(self): self.assertEqual(shop.shipping(499), False)
+    def test_shipping_0(self): self.assertEqual(shop.shipping(499.99), False)
     def test_shipping_1(self): self.assertEqual(shop.shipping(500), True)
     def test_shipping_2(self): self.assertEqual(shop.shipping(501), True)
     def test_coupon_0(self): self.assertEqual(shop.coupon(' save '), 'SAVE')

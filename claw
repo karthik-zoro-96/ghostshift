@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+export OPENCLAW_STATE_DIR="$PWD/.claw"
+export OPENCLAW_CONFIG_PATH="$OPENCLAW_STATE_DIR/openclaw.json"
+mkdir -p "$OPENCLAW_STATE_DIR"
+python3 -c 'import json,os;json.dump({"plugins":{"allow":["ghostshift"],"load":{"paths":[os.getcwd()]},"entries":{"ghostshift":{"enabled":True}}}},open(os.environ["OPENCLAW_CONFIG_PATH"],"w"))'
+exec "${OPENCLAW_BIN:-openclaw}" ghostshift "$@"
